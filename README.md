@@ -1,8 +1,8 @@
 # NaughtyDamagePack
 
-[**NaughtyDamagePack 坏坏包**](https://github.com/fzxx/NaughtyDamagePack)是一个让压缩包看起来像损坏的工具(**可还原**)，支持**极速**切换加密标记和数据破坏模式，适用于多种压缩格式。
+**[NaughtyDamagePack 坏坏包](https://github.com/fzxx/NaughtyDamagePack)**是一个让压缩包看起来像损坏的工具(**可还原**)，支持**极速**切换加密标记和数据破坏模式，适用于多种压缩格式。
 
-![](NaughtyDamagePack.gif)
+![](NaughtyDamagePack.png)
 
 ## 特点
 
@@ -13,34 +13,46 @@
 
 ## 支持格式
 
-| 格式 | 处理方式 |
-|------|----------|
-| ZIP / RAR4 | 切换加密标记 |
+| 格式                | 处理方式   |
+| ----------------- | ------ |
+| ZIP / RAR4        | 切换加密标记 |
 | RAR5 / 7z / 分卷压缩包 | 数据破坏模式 |
 
 ## 使用方法
 
 ### 图形方式
 
-- 将压缩包文件直接拖拽到本程序图标上，程序会自动处理并显示结果
+- 直接运行程序打开图形界面
+- 将压缩包拖入窗口（或拖到程序图标上打开界面），选择文件后点击开始处理
+- 界面中可切换中断保护、右键菜单和密钥文件开关，通过“密钥管理”选择或生成密钥文件，查看处理日志与进度
+- 开启“右键菜单”后会在文件右键菜单添加“坏坏包 - 让压缩包像坏了”，写入当前用户注册表，不需要管理员权限
 
 ### 命令行方式
 
 ```bash
-NaughtyDamagePack [文件路径1] [文件路径2] ...
+#命令行模式
+NaughtyDamagePack.exe --cli [文件路径1] [文件路径2] ...
+
+#创建随机密钥
+NaughtyDamagePack.exe -genkey
+
+#中断保护，中断后再次运行会继续未完成的处理
+NaughtyDamagePack.exe --cli -atomic [文件路径1] [文件路径2] ...
 ```
 
 示例：
+
 ```bash
-NaughtyDamagePack D:\txt.zip E:\docs.rar F:\video.7z
+NaughtyDamagePack.exe --cli D:\txt.zip E:\docs.rar F:\video.7z
 ```
 
 ## 密钥文件
 
- - **可选**在程序同目录下**创建与程序同名**的`.hhbp.key`文件
-   - 例如程序名为`NaughtyDamagePack.exe`，则密钥文件为`NaughtyDamagePack.hhbp.key`
- - **仅在破坏模式生效**，密钥文件内容任意，用于增强破坏效果，可当作快速的加密（**注重破坏而不是加密**）
- - 只支持密钥文件是为了增强随机性和爆破难度
+- **可选**在程序同目录下**创建与程序同名**的`.hhbp.key`文件，或通过图形界面在“密钥管理”中选择**任意文件**作为密钥
+  - 例如程序名为`NaughtyDamagePack.exe`，则默认密钥文件为`NaughtyDamagePack.hhbp.key`
+  - 图形界面提供“密钥文件”开关，默认关闭即不使用密钥文件；密钥路径和中断保护开关保存在程序同目录的`同名.json`（例如`NaughtyDamagePack.json`）
+- **仅在破坏模式生效**，密钥文件内容任意，用于增强破坏效果，可当作快速的加密（**注重破坏而不是加密**）
+- 只支持密钥文件是为了增强随机性和爆破难度
 
 ## 处理方式
 
@@ -56,8 +68,11 @@ NaughtyDamagePack D:\txt.zip E:\docs.rar F:\video.7z
 - 支持的最小文件是512字节；分卷压缩包只会处理当前指定的分卷文件
 - 切换加密标记模式，理论上是可以跳过识别标记强制解压的
 - **破坏模式算法**是**作者自实现**的，无任何标记(**防止识别**)，因此不会验证密钥是否正确，需要自己备份密钥文件；**能拦99.99%的破解者**，如需压缩包安全性请使用压缩包自带的AES加密
+- **中断保护**功能（`-atomic` 或图形界面的“中断保护”）会在压缩包同目录生成 `.ndpbak` 进度日志或 `.ndpbak.tmp` 临时文件，处理完成后自动删除；能保护进程意外结束、断电后恢复文件
+
 - 为了防止忘记压缩包是真损坏还是本软件破坏的，**请常用本软件或者自己做好记录**
 - 搭配[文图变](https://github.com/fzxx/FileImgSwap)、图种等方式混合使用时，需先测试效果，熟悉后再使用
+- x64 仅支持Win10或更高，Win7请使用v0.7的32位版本
 
 ## 相关项目
 
@@ -69,4 +84,4 @@ NaughtyDamagePack D:\txt.zip E:\docs.rar F:\video.7z
 
 ## 下载地址
 
-[https://github.com/fzxx/NaughtyDamagePack/releases](https://github.com/fzxx/NaughtyDamagePack/releases)
+<https://github.com/fzxx/NaughtyDamagePack/releases>
